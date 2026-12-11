@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>if(new URLSearchParams(location.search).get('entry')==='portal')document.documentElement.classList.add('portal-arrival')</script><title>The Garden · 花园全景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#263024;color:#fff9e8;font:15px system-ui}main,iframe,#vista{position:fixed;inset:0;width:100%;height:100%;border:0}#vista{overflow:hidden;transition:opacity .52s ease .42s;background:#263024}.land{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;background:center/100% 100% url(garden-pond-easel.webp);transform:translate(-50%,-50%);transform-origin:19% 42%;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+#enter{position:absolute;left:11.6%;top:32%;width:16%;height:17%;background:transparent;border:none;border-radius:30%;cursor:pointer}#enter span,#return{color:#fff9e8;background:#283729ed;border:1px solid #fff5;border-radius:25px;padding:9px 15px;font:inherit}#enter span{position:absolute;left:45%;top:100%;transform:translateX(-50%);opacity:0;white-space:nowrap}#enter:hover span,#enter:focus-visible span{opacity:1}#return{position:fixed;top:22px;left:24px;cursor:pointer}body.inside #vista{opacity:0;pointer-events:none}body.inside .land{transform:translate(-50%,-50%) scale(2.25)}
+@media(prefers-reduced-motion:reduce){#vista,.land{transition:none}}
+#vista,.land{transition:none}.land{transform-origin:50% 50%}#journey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#enter{z-index:1}#vista[inert] #enter{visibility:hidden}
+#arrival-loader{display:none}.portal-arrival #arrival-loader{position:fixed;inset:0;z-index:20;background:white;color:#4d4947;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s}
+#arrival-loader p{font:200 20px/1.4 system-ui,sans-serif;letter-spacing:.025em;margin:0}
+#arrival-loader.leaving{opacity:0}
+@media(prefers-reduced-motion:reduce){#arrival-loader l-hourglass{visibility:hidden}.portal-arrival #arrival-loader{transition:none}}
+.mower-entry{position:absolute;left:23%;top:59%;width:8.5%;z-index:2;display:block;border-radius:25%}.mower-entry:before{content:"";position:absolute;left:20%;right:20%;bottom:10%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#39351b65,transparent 70%);transform:rotate(-18deg)}.mower-entry img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(2px 3px 2px #30331f66)}.mower-entry:hover img,.mower-entry:focus-visible img{filter:drop-shadow(0 0 2px #ffe5a2)}.mower-entry:focus-visible{outline:2px solid #fff1c4}.easel-entry{position:absolute;left:61.1%;top:42.4%;width:6%;height:19.1%;z-index:2}.easel-entry canvas{position:absolute;left:20%;top:21%;width:70%;height:31%;background:#fbf1df;transform-origin:top left;transform:matrix(1,.12,-.16,1,0,0)}.easel-entry:hover canvas,.easel-entry:focus-visible canvas{outline:2px solid #fbe9af}.easel-entry svg{position:absolute;left:-26.667%;top:-4.189%;width:150%;height:115.184%;pointer-events:none}.easel-entry svg canvas{position:static;display:block;width:100%;height:100%;transform:none;background:transparent;outline:none}.easel-entry:focus-visible{outline:2px solid #fbe9af}.butterfly-entry{position:absolute;left:44.4%;top:36.6%;width:4%;aspect-ratio:1;display:grid;place-items:center;z-index:2;cursor:pointer}.butterfly-entry img{width:78%;transform:rotate(-14deg)}.land :is(.butterfly-entry,.mower-entry,.easel-entry)::before{content:'';position:absolute;pointer-events:none;inset:-25%;border-radius:50%;background:radial-gradient(ellipse,#ffe88e66 8%,#ffd45e55 36%,#ffcd471c 60%,transparent 72%);opacity:0;transition:opacity .28s ease}.land :is(.butterfly-entry,.mower-entry,.easel-entry):is(:hover,:focus-visible)::before{opacity:1}</style><link rel="stylesheet" href="corner/piano-buttons.css"><div id="arrival-loader" role="status"><l-hourglass size="60" bg-opacity="0.3" speed="1.75" color="#4D4947"></l-hourglass><p>LOADING THE GARDEN...</p></div><main><iframe title="钢琴角" src="corner/?layout=pond-easel&amp;leaf=icon-only" inert></iframe><section id="vista" aria-label="花园全景"><div class="land"><a class="butterfly-entry" href="pollination-3d/" aria-label="进入蝴蝶花丛"><img src="butterfly-open.svg" alt=""></a><a class="easel-entry" href="easel/" aria-label="进入池畔画板" title="进入池畔画板"><svg viewBox="0 0 480 659" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="paper"><polygon points="157,150 369,174 333,362 123,330"/></clipPath></defs><g clip-path="url(#paper)"><polygon points="156,148 371,172 335,364 121,332" fill="#fbf1df"/><foreignObject x="0" y="0" width="220" height="194" transform="matrix(.975 .113 -.18 .975 157 149)"><canvas width="1000" height="500"></canvas></foreignObject></g></svg></a><a class="mower-entry" href="../mowing/" aria-label="进入割草区" title="进入割草区"><img src="mower.png" width="460" height="400" alt=""></a><button id="enter" disabled><span>进入钢琴角</span></button></div></section><button id="return" class="court-control" hidden>← 返回花园</button></main>
+<script type="module">
+
+const frame=document.querySelector('iframe'),enter=document.querySelector('#enter'),back=document.querySelector('#return'),vista=document.querySelector('#vista');
+let inside=false;
+function ready(){if(frame.contentDocument?.querySelector('canvas[tabindex]')?.onclick){enter.disabled=false;return}setTimeout(ready,120)}
+ready();
+function travel(forward){
+  inside=forward;
+  vista.hidden=forward;
+  vista.inert=forward;
+  frame.inert=!forward;
+  back.hidden=!forward;
+  (forward?back:enter).focus({preventScroll:true});
+}
+function openCorner(){travel(true)}
+function closeCorner(){travel(false)}
+enter.onclick=openCorner;back.onclick=closeCorner;
+frame.addEventListener('load',()=>{const inner=frame.contentDocument.querySelector('main>button');if(inner){inner.textContent='← 返回钢琴角';new MutationObserver(()=>{back.hidden=!inside||!inner.hidden}).observe(inner,{attributes:true,attributeFilter:['hidden']})}});
+</script>
+<script type="module">
+import './ldrs/auto/hourglass.js';
+if(document.documentElement.classList.contains('portal-arrival')){
+ const overlay=document.querySelector('#arrival-loader'),main=document.querySelector('main');
+ main.inert=true;
+ const url=new URL(location.href);url.searchParams.delete('entry');history.replaceState(null,'',url);
+ const image=new Image();image.src='garden-pond-easel.webp';
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ await Promise.all([wait(3000),image.decode().catch(()=>{})]);
+ overlay.classList.add('leaving');
+ if(!reduced)await wait(500);
+ document.documentElement.classList.remove('portal-arrival');main.inert=false;overlay.remove();
+}
+</script><script type="module">import {key,readDrawing,paint} from './easel/drawing.js?thumbnail=3';const thumbnail=document.querySelector('.easel-entry canvas');
+function show(){
+  const matrix=thumbnail.parentElement.getScreenCTM();
+  if(!matrix)return;
+  const width=thumbnail.clientWidth*Math.hypot(matrix.a,matrix.b);
+  const height=thumbnail.clientHeight*Math.hypot(matrix.c,matrix.d);
+  if(!width||!height)return;
+  const density=2*(window.devicePixelRatio||1);
+  thumbnail.width=Math.round(width*density);
+  thumbnail.height=Math.round(height*density);
+  const scale=Math.min(width/1000,height/500);
+  paint(thumbnail,readDrawing(),1.15/scale);
+}
+new ResizeObserver(show).observe(document.querySelector(".land"));show();addEventListener('pageshow',show);addEventListener('storage',e=>{if(e.key===key||e.key===null)show()});</script><script type="module" data-place="garden" src="../clover.js?v=no-hover-label"></script><link rel="stylesheet" href="../garden-controls.css"><script defer src="../garden-reset.js" data-level="garden"></script></html>

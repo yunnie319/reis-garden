@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>蝴蝶花丛</title><style>#models{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#meadow .head,#meadow .stem,#meadow #butterfly img{opacity:0!important}#meadow .flower,#meadow #butterfly{background:none}#meadow:not(.ready) :is(.flower,#butterfly){visibility:hidden}</style>
+<link rel="stylesheet" href="pollination.css">
+<main id="meadow"><canvas id="models" aria-hidden="true"></canvas>
+<a class="back" href="./">← 返回花园</a>
+<button type="button" class="garden-reset">重置本关</button>
+<output id="hint" aria-live="polite"></output>
+<div id="flowers"></div>
+<button id="butterfly" aria-label="拿起蓝蝶"><img src="butterfly-open.svg" alt="" draggable="false"></button>
+<button id="profile" hidden>阅读完整简介</button>
+</main>
+<dialog aria-labelledby="heading">
+  <header class="note-heading">
+    <img class="profile-portrait" src="profile-portrait.jpg" alt="宋雅琳的肖像" width="945" height="1181" loading="lazy" hidden>
+    <h2 id="heading"></h2>
+    <p class="profile-intro" hidden></p>
+  </header>
+  <div id="content"></div>
+  <button id="close">回到花丛</button>
+</dialog>
+<script type="module" src="pollination.js"></script><script type="importmap">{"imports":{"three":"corner/three.module.min.js"}}</script><script type="module" src="pollination-3d/models.js"></script><link rel="stylesheet" href="../garden-controls.css"><script defer src="../garden-reset.js" data-level="butterfly"></script></html>

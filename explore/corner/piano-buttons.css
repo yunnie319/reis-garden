@@ -1,0 +1,69 @@
+@font-face{font-family:PianoScript;src:url(piano-script.ttf);font-weight:400;font-display:swap}
+/* Shared by the piano scene and its return control in the garden shell. */
+:is(#piano-back,#garden-back,#open-note,#close-note,#return,.piano-leaf-hint,.piano-reset,.leaf-dialog button,#score button).court-control,
+body:has(#score) :is(#piano-back,#garden-back,#open-note,#close-note,.piano-leaf-hint,.piano-reset,.leaf-dialog button,#score button) {
+ --sprig: 33px;
+ --ivory: linear-gradient(163deg,#fffef8 10%,#fff9eb 54%,#e9d5a9);
+ color:#503923; font: 19px/1.2 STKaiti,KaiTi,"Microsoft YaHei",serif;
+ padding:9px 29px; border:1px solid #a98240; border-radius:48px;
+ background:var(--ivory); box-shadow:inset 0 0 0 2px #fff9e7,inset 0 0 0 3px #ceb681,0 2px 0 #977742,0 4px 8px #402c1b40;
+ text-decoration:none; cursor:pointer; transition:translate .16s ease,box-shadow .16s ease;
+}
+body:has(#score) :is(.piano-leaf-hint,.leaf-dialog button,#close-note){position:relative}
+body:has(#score) .piano-leaf-hint{position:fixed}
+body:has(#score) #close-note{inset:auto}
+body:has(#score) .leaf-dialog button{inset:auto}
+.court-control::before,.court-control::after,
+body:has(#score) :is(#piano-back,#garden-back,#open-note,#close-note,.piano-leaf-hint,.piano-reset,.leaf-dialog button,#score button)::before,
+body:has(#score) :is(#piano-back,#garden-back,#open-note,#close-note,.piano-leaf-hint,.piano-reset,.leaf-dialog button,#score button)::after {
+ content:"";position:absolute;pointer-events:none;width:var(--sprig);height:calc(var(--sprig)*.77);
+ background: url(piano-vine.svg) center/contain no-repeat;left:-6px;bottom:-5px;right:auto;top:auto;clip-path:none;transform:none;
+}
+.court-control::after,body:has(#score) :is(#piano-back,#garden-back,#open-note,#close-note,.piano-leaf-hint,.piano-reset,.leaf-dialog button,#score button)::after {
+ inset:-5px -5px auto auto;transform:rotate(180deg) scale(.85)
+}
+body:has(#score) :is(.piano-leaf-hint,#open-note){--sprig:42px}
+body:has(#score) #score button{--sprig:20px;padding:0}
+body:has(#score) #score button b{position:static;font:26px/1 Georgia}
+body:has(#score) .piano-reset{position:fixed;inset:auto 12px 68px auto;z-index:1000;--sprig:25px}
+body:has(#score) :is(button,a):not(:disabled):is(:hover,:focus-visible),.court-control:is(:hover,:focus-visible){--ivory:linear-gradient(160deg,#fffdf2,#fae9b9);translate:0 -1px}
+body:has(#score) :is(button,a):not(:disabled):active,.court-control:active{translate:0 1px;box-shadow:inset 0 2px 5px #9f7a494d}
+body:has(#score) :is(button,a):focus-visible,.court-control:focus-visible{outline:2px solid #76552c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body:has(#score) :is(button,a),.court-control{transition:none!important}}
+body:has(#score) .piano-leaf-hint{inset:calc(max(22px,env(safe-area-inset-top)) + 58px) auto auto max(24px,env(safe-area-inset-left));transform:none}
+body:has(#score) .leaf-dialog button:last-child{--sprig:20px}
+body:has(#score) #score button{top:auto;left:calc(50% - 52px);bottom:max(14px,env(safe-area-inset-bottom));width:44px;height:40px}
+body:has(#score) #score .next{left:calc(50% + 8px)}
+body:has(#score) #score button span{inset:auto auto 105% 50%;transform:translateX(-50%);font:14px/1.5 system-ui}
+
+/* Rose-gold lettering over the garden scenery. */
+body:has(#score) main > small,
+body:has(#score) .leaf-find em,
+body:has(#score) #score button span {
+  background:none;
+  border:0;
+  box-shadow:none;
+  color:#ffcfb8;
+  padding:2px 6px;
+  font:600 17px/1.45 STKaiti,KaiTi,"Microsoft YaHei",serif;
+  text-shadow:0 1px 2px #502b26,0 0 4px #46291e;
+  pointer-events:none;
+}
+body:has(#score) main:has(#score:not([hidden])) > small {bottom:76px}
+body:has(#score) output.leaf-count{border-radius:999px}
+body:has(#score) dialog.leaf-dialog{border-radius:28px}
+body:has(#score) main > small {
+  font:400 clamp(18px,1.6vw,23px)/1.5 PianoScript,"STXingkai",KaiTi,cursive;
+  letter-spacing:.055em;
+  color:#f3da94;
+  text-shadow:0 1px 2px #463914;
+}
+@supports (background-clip:text) {
+  body:has(#score) main > small {
+    background:linear-gradient(172deg,#f2d481 18%,#fff4c7 42%,#dfb352 57%,#ffe9a8 82%);
+    background-clip:text;
+    color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 1.5px #403516);
+  }
+}

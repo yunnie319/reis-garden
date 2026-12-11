@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Garden</title>  <script type="module" crossorigin src="./assets/index-CzPrCyyh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D8E3mBvy.css">
+<style>#navigation,#menu-toggle{display:none!important}</style></head>
+<body>
+<main id="garden" aria-label="The Garden">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <div class="grade" aria-hidden="true"></div>
+  <p id="loading" role="status">LOADING THE GARDEN...</p>
+  <button id="portal" aria-label="Enter the portal to explore" disabled></button>
+  <div class="welcome"><p>WELCOME TO</p><h1>The Garden</h1><p>CLICK THE PORTAL TO EXPLORE</p></div>
+  <div id="flash" aria-hidden="true"></div>
+</main>
+<header>
+  <button id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Toggle menu">☰</button>
+  <nav id="navigation" aria-label="Main navigation"><a href="./" aria-current="page">HOME</a><a href="./explore/">EXPLORE</a><a href="https://reisgarden.ca/garden">GARDEN</a><a href="https://reisgarden.ca/contact">CONTACT</a></nav>
+  <div class="environment">
+    <button id="weather" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1-1-7.9 5 5 0 0 1 9.4-.9 4.5 4.5 0 1 1 2.7 8.8H5Zm1 2h2l-1 5H5Zm5 0h2l-1 5h-2Zm5 0h2l-1 5h-2Z"/></svg><span>RAIN</span></button>
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>UNMUTE</span></button>
+  </div>
+</header>
+</body>
+</html>

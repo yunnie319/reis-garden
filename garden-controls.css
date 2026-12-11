@@ -1,0 +1,35 @@
+/* Ivory enamel actions and flat paper captions across garden activities. */
+:is(.garden-reset,nav a,#sound,#view-info,#close-info,#meadow .back,#profile,#close,.studio .back,.studio .info,#journal .return,#detail button,.leaf-dialog button,.leaf-bloom button,.reset-confirm button){
+  --enamel:linear-gradient(163deg,#fffef8,#fff9eb 51%,#ead6ac);
+  color:#503923;font:18px/1.25 STKaiti,KaiTi,"Microsoft YaHei",serif;text-decoration:none;
+  padding:9px 25px;border:1px solid #a98240;border-radius:999px;
+  background:url(explore/corner/piano-vine.svg) left bottom/29px auto no-repeat,var(--enamel);
+  box-shadow:inset 0 0 0 2px #fff9e7,inset 0 0 0 3px #ceb681,0 2px 0 #977742,0 4px 7px #402c1b30;
+  cursor:pointer;transition:translate .16s,filter .16s;
+}
+:is(.garden-reset,nav a,#sound,#view-info,#close-info,#meadow .back,#profile,#close,.studio .back,.studio .info,#journal .return,#detail button,.leaf-dialog button,.leaf-bloom button,.reset-confirm button):not(:disabled):is(:hover,:focus-visible){--enamel:linear-gradient(160deg,#fffdf2,#fae9b9);translate:0 -1px}
+:is(.garden-reset,nav a,#sound,#view-info,#close-info,#meadow .back,#profile,#close,.studio .back,.studio .info,#journal .return,#detail button,.leaf-dialog button,.leaf-bloom button,.reset-confirm button):not(:disabled):active{translate:0 1px;filter:brightness(.96)}
+:focus-visible{outline:2px solid #845e29;outline-offset:3px}
+.garden-reset{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:8}
+body:has(#range) .garden-reset{inset:76px 24px auto auto}
+body:has(#score) .garden-reset{inset:auto 12px 68px auto}
+:is(#meadow #hint,body:has(#range)>output,.studio .size-control,.studio #notice:not(:empty),output.leaf-count,.leaf-find em,.flower .tag){
+ background:linear-gradient(105deg,#f5edd7,#fffaf0 48%,#f6ecd6);border:1px solid #bdab80;color:#503d29;border-radius:999px;box-shadow:0 2px 5px #42322027
+}
+body #range{background:#fff6e6;color:#503923;border:1px solid #bc9b63;border-radius:18px}
+body #range div{border-color:#95825c;border-radius:8px}
+body:has(#range)>output:not(.leaf-count){bottom:112px;max-width:92vw;white-space:normal;text-align:center}
+.studio .back,.studio .info,.studio .info:disabled{display:grid;place-items:center;padding:0 3px;font:clamp(9px,1.3vw,19px)/1 STKaiti,KaiTi,serif;color:#533d25;border-radius:999px}
+.studio .info:disabled{background:#f0e7d3;color:#6b604e;cursor:default}
+.studio .tool:nth-child(n+7){color:#503923;font:clamp(8px,1vw,15px)/1 STKaiti,KaiTi,serif;background:linear-gradient(#fffbed,#e8d6b1);border:1px solid #ad8b4e;border-radius:45%}
+.studio .tool:nth-child(n+7)::before{content:attr(aria-label)}.studio .tool:nth-child(n+7)[aria-pressed=true]{background:#ffdf97;box-shadow:0 0 0 2px #91692b}.studio .tool:nth-child(n+7)::after{content:none}
+dialog.leaf-dialog,#journal,#meadow~dialog,.reset-confirm{border-radius:26px;background:#fff9ec;color:#493b29;border:1px solid #bc9b63}
+dialog.reset-confirm{position:fixed;inset:0;margin:auto;width:min(350px,88vw);padding:24px;height:fit-content}
+.reset-confirm::backdrop{background:#27251b88}.reset-confirm p{margin:0 0 20px;line-height:1.65}.reset-confirm button{position:static;display:inline-block;margin:3px;padding:8px 18px;font-size:16px}
+@media(max-width:520px){#meadow #hint{max-width:95vw;white-space:normal;text-align:center}.studio .back,.studio .info{background-size:12px auto,auto}}
+@media(prefers-reduced-motion:reduce){.garden-reset,nav a,#sound,#profile,.studio .info,.leaf-dialog button,.reset-confirm button{transition:none}}
+
+/* Cover the painted navigation plaque across the full studio image scale. */
+.studio .back{left:.45%;top:1.3%;width:15.5%;height:8.8%;min-height:24px}
+#meadow>.garden-reset{position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto}
+@media(max-width:760px){#meadow #hint{top:66px;max-width:94%;text-align:center;white-space:normal}}

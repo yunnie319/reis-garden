@@ -1,0 +1,72 @@
+*{box-sizing:border-box}body{margin:0;color:#fff8e3;font:16px system-ui;background:#324629}#meadow{position:relative;width:100%;height:100dvh;overflow:hidden;background:#586a3c url(pollination-garden.webp) center/cover}
+button,.back{font:inherit;cursor:pointer}.back,#hint,#profile{position:absolute;z-index:5;color:#fff6d9;background:#293924e8;border:1px solid #e1d3a25c;border-radius:24px;padding:8px 16px;text-decoration:none}.back{left:12px;top:12px}#hint{left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;font-size:14px}#profile{bottom:6%;left:50%;transform:translateX(-50%);background:#453b20}
+.flower{position:absolute;width:clamp(72px,13vw,165px);height:clamp(110px,22vh,200px);transform:translate(-50%,-28%);border:0;background:none;padding:0;isolation:isolate}.stem{position:absolute;left:46%;top:18%;width:12%;height:80%;border-left:4px solid #637734;transform:rotate(4deg);border-radius:50%;z-index:-1}.stem:before,.stem:after{content:'';position:absolute;width:clamp(16px,2vw,34px);height:11px;border-radius:100% 0;background:linear-gradient(30deg,#506c32,#99a84c);top:37%;transform:rotate(17deg)}.stem:after{left:-145%;top:60%;transform:scaleX(-1) rotate(20deg)}
+.head{position:absolute;left:10%;top:0;width:80%;height:56%;object-fit:contain;transition:transform 1.3s,opacity 1.3s;pointer-events:none}.open{opacity:0;transform:scale(.45)}.flower.bloom .open{opacity:1;transform:scale(1)}.flower.bloom .bud{opacity:0;transform:scale(.7)}.flower.next .bud{animation:beckon 2s ease-in-out infinite;transform-origin:50% 85%}@keyframes beckon{50%{transform:rotate(5deg);filter:drop-shadow(0 0 7px #ffea91)}}
+.tag{position:absolute;top:55%;left:50%;transform:translateX(-50%);background:#fff2d7;color:#384128;border-radius:12px;padding:3px 10px;white-space:nowrap;font-size:13px}.flower:not(.bloom) .tag{display:none}
+#butterfly{position:absolute;z-index:3;width:clamp(65px,9vw,112px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;touch-action:none;cursor:grab;padding:0}#butterfly img{width:100%;height:100%;pointer-events:none;animation:wing .65s ease-in-out infinite alternate}#butterfly.busy img{animation-duration:.22s}#butterfly:active{cursor:grabbing}@keyframes wing{from{transform:perspective(250px) rotateY(-40deg) rotate(-12deg)}to{transform:perspective(250px) rotateY(14deg) rotate(-4deg)}}
+.pollen{position:absolute;z-index:4;width:5px;height:5px;border-radius:50%;background:#ffdf68;pointer-events:none;box-shadow:0 0 5px #fff59d;animation:dust 1.4s ease-out both}@keyframes dust{0%{opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+dialog{max-width:min(90vw,440px);padding:26px;color:#3d412c;background:#fff4da;border:1px solid #ac9c68;border-radius:12px}dialog::backdrop{background:#172c1bc7}dialog button{background:#455735;color:white;padding:7px 15px;border:0;border-radius:18px}dialog p{line-height:1.65}
+@media(max-width:650px){#hint{top:62px;font-size:13px}.flower{width:22vw}}
+@media(prefers-reduced-motion:reduce){#butterfly img,.flower.next .bud{animation:none}.head{transition:none}}
+
+dialog.full-profile {
+  width: 440px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: clamp(18px, 3vw, 24px);
+  overflow-y: auto;
+}
+.full-profile .note-heading {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  grid-template-areas: "portrait name" "portrait intro";
+  align-items: start;
+  gap: 8px 18px;
+}
+.full-profile .profile-portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 3px;
+  border: 1px solid #c6b58f;
+  border-radius: 3px;
+  background: #fffdf5;
+}
+.full-profile #heading {
+  grid-area: name;
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.full-profile .profile-intro {
+  grid-area: intro;
+  margin: 0;
+}
+.full-profile dl {
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid #dfd4bb;
+}
+.full-profile dt {
+  font-weight: 650;
+  line-height: 1.5;
+}
+.full-profile dd {
+  margin: 3px 0 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.full-profile dd:last-child { margin-bottom: 0; }
+.full-profile #close { min-height: 44px; }
+
+@media (max-width: 520px) {
+  .full-profile .note-heading {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-areas: "portrait name" "intro intro";
+    gap: 14px;
+    align-items: center;
+  }
+}
